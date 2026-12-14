@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KALI-BOY | Cyber Lab</title>
+  <meta name="theme-color" content="#050914">
+  <title>KALI-BOY PRO | Cyber Lab</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,81 +12,123 @@
 <header class="topbar">
   <div class="brand">
     <h1>KALI <span>BOY</span></h1>
-    <p>ETHICAL HACKING TOOLKIT</p>
+    <p>ADVANCED CYBER SECURITY LAB</p>
   </div>
-  <div class="pro-badge">PRO</div>
+  <div class="pro-badge">PRO V2</div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">WELCOME TO CYBER LAB</p>
-      <h2>HACK. SCAN.<br><span>PROTECT.</span></h2>
-      <p class="hero-desc">Your personal network security center.</p>
-      <button class="primary-btn" onclick="showTool('IP Information')">
-        OPEN IP SCANNER →
+<main id="app">
+
+  <section id="homePage" class="page active">
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO CYBER LAB</p>
+        <h2>HACK. SCAN.<br><span>PROTECT.</span></h2>
+        <p class="hero-desc">
+          Your personal network intelligence and security center.
+        </p>
+        <button class="primary-btn" onclick="showTool('IP Information')">
+          OPEN IP SCANNER →
+        </button>
+      </div>
+      <div class="hero-art">
+        <img src="images/hacker.png" alt="KALI BOY Hacker"
+             onerror="this.style.display='none'">
+        <div class="hero-glow">K</div>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <h2>MAIN TOOLS</h2>
+      <span>01 / 06</span>
+    </section>
+
+    <section class="tools">
+
+      <button class="tool-card" onclick="showTool('IP Information')">
+        <span class="tool-icon">⌖</span>
+        <b>IP Information</b>
+        <small>IP Intelligence</small>
       </button>
+
+      <button class="tool-card" onclick="showTool('Wi-Fi Info')">
+        <span class="tool-icon">⌁</span>
+        <b>Wi-Fi Scanner</b>
+        <small>Network Details</small>
+      </button>
+
+      <button class="tool-card" onclick="showTool('DNS Lookup')">
+        <span class="tool-icon">⌘</span>
+        <b>DNS Lookup</b>
+        <small>Domain Analysis</small>
+      </button>
+
+      <button class="tool-card" onclick="showTool('Security Checker')">
+        <span class="tool-icon">⬡</span>
+        <b>Security Test</b>
+        <small>Security Analysis</small>
+      </button>
+
+      <button class="tool-card" onclick="showTool('Website Scanner')">
+        <span class="tool-icon">◎</span>
+        <b>Website Scanner</b>
+        <small>Website Analysis</small>
+      </button>
+
+      <button class="tool-card" onclick="showTool('Network Info')">
+        <span class="tool-icon">▦</span>
+        <b>Network Info</b>
+        <small>Network Status</small>
+      </button>
+
+    </section>
+
+    <section class="notice">
+      <b>CYBER SECURITY LAB</b>
+      <p>Learn. Analyze. Protect. Always use tools responsibly.</p>
+    </section>
+
+  </section>
+
+  <section id="toolPage" class="page">
+    <div class="tool-header">
+      <button class="back-btn" onclick="goHome()">← BACK</button>
+      <span class="pro-badge">KALI PRO</span>
     </div>
-    <div class="globe">◎</div>
+
+    <div id="toolContent" class="tool-content">
+      <h2>SELECT A TOOL</h2>
+    </div>
   </section>
 
-  <section class="section-heading">
-    <h2>MAIN TOOLS</h2>
-    <span>VERSION 1.0</span>
+  <section id="historyPage" class="page">
+    <h2 class="page-title">SCAN HISTORY</h2>
+    <div id="historyContent" class="tool-content">
+      No scan history yet.
+    </div>
   </section>
 
-  <section class="tools">
-    <button class="tool-card" onclick="showTool('IP Information')">
-      <span class="tool-icon">⌖</span>
-      <b>IP Information</b>
-      <small>IP Intelligence</small>
-    </button>
-
-    <button class="tool-card" onclick="showTool('Wi-Fi Info')">
-      <span class="tool-icon">⌁</span>
-      <b>Wi-Fi Scanner</b>
-      <small>Network Details</small>
-    </button>
-
-    <button class="tool-card" onclick="showTool('DNS Lookup')">
-      <span class="tool-icon">⌘</span>
-      <b>DNS Lookup</b>
-      <small>Domain Analysis</small>
-    </button>
-
-    <button class="tool-card" onclick="showTool('Security Checker')">
-      <span class="tool-icon">⬡</span>
-      <b>Security Test</b>
-      <small>Security Analysis</small>
-    </button>
-
-    <button class="tool-card" onclick="showTool('Website Scanner')">
-      <span class="tool-icon">◎</span>
-      <b>Website Scanner</b>
-      <small>Website Analysis</small>
-    </button>
-
-    <button class="tool-card" onclick="showTool('Network Info')">
-      <span class="tool-icon">▦</span>
-      <b>Network Info</b>
-      <small>Network Status</small>
-    </button>
+  <section id="settingsPage" class="page">
+    <h2 class="page-title">SETTINGS</h2>
+    <div class="tool-content">
+      <p>KALI-BOY PRO V2</p>
+      <p>Android Cyber Security Toolkit</p>
+      <p>Version 2.0</p>
+    </div>
   </section>
 
-  <section class="output">
-    <h3>TOOL OUTPUT</h3>
-    <div id="result">Select a tool to continue...</div>
-  </section>
-
-  <section class="notice">
-    <b>CYBER SECURITY LAB</b>
-    <p>Learn. Analyze. Protect. Always use tools responsibly.</p>
-  </section>
 </main>
+
+<nav class="bottom-nav">
+  <button onclick="goHome()">⌂<small>HOME</small></button>
+  <button onclick="showHistory()">◷<small>HISTORY</small></button>
+  <button onclick="showSettings()">⚙<small>SETTINGS</small></button>
+</nav>
 
 <footer>
   <span>KALI-BOY © 2026</span>
-  <span>ANDROID EDITION • 1.0</span>
+  <span>ANDROID EDITION • 2.0</span>
 </footer>
 
 <script src="js/app.js"></script>
