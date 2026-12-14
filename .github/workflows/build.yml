@@ -23,7 +23,6 @@ jobs:
         run: |
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | head -n 1)"
-          echo "Using SDK Manager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
@@ -39,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: KALI-BOY-APK
-          path: app/build/outputs/apk/debug/app-debug.apkk
+          path: app/build/outputs/apk/debug/app-debug.apk
