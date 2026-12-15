@@ -50,6 +50,21 @@ function addInfinityAnimation(content) {
           stroke-width="13"
           stroke-linecap="round"
           stroke-linejoin="round"/>
+
+        <path class="infinity-trail"
+          d="M120 65
+          C90 25 65 20 40 40
+          C5 70 40 115 75 105
+          C100 98 110 78 120 65
+          C145 25 175 20 200 40
+          C235 70 200 115 165 105
+          C140 98 130 78 120 65Z"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="8"
+          stroke-linecap="round"
+          pathLength="1000"
+          stroke-dasharray="55 945"/>
       </svg>
     </div>
   `);
