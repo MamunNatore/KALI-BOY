@@ -24,6 +24,37 @@ function showSettings() {
   getPage("settingsPage").classList.add("active");
 }
 
+
+function addInfinityAnimation(content) {
+  content.insertAdjacentHTML("afterbegin", `
+    <div class="infinity-animation" aria-label="Animated infinity">
+      <svg viewBox="0 0 240 130" role="img">
+        <defs>
+          <linearGradient id="infinityRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f5ff"/>
+            <stop offset="25%" stop-color="#168bff"/>
+            <stop offset="50%" stop-color="#bd38ff"/>
+            <stop offset="75%" stop-color="#ff3155"/>
+            <stop offset="100%" stop-color="#00f5a0"/>
+          </linearGradient>
+        </defs>
+        <path d="M120 65
+          C90 25 65 20 40 40
+          C5 70 40 115 75 105
+          C100 98 110 78 120 65
+          C145 25 175 20 200 40
+          C235 70 200 115 165 105
+          C140 98 130 78 120 65Z"
+          fill="none"
+          stroke="url(#infinityRainbow)"
+          stroke-width="13"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+      </svg>
+    </div>
+  `);
+}
+
 function showTool(tool) {
   const page = getPage("toolPage");
   const content = getPage("toolContent");
@@ -40,6 +71,7 @@ function showTool(tool) {
       <button onclick="getWifi()">CHECK WI-FI</button>
       <pre id="wifiOutput">Press CHECK WI-FI</pre>
     `;
+    addInfinityAnimation(content);
     return;
   }
 
@@ -52,6 +84,7 @@ function showTool(tool) {
       <button onclick="lookupEnteredIP()">LOOKUP IP</button>
       <pre id="ipOutput">Ready to check IP...</pre>
     `;
+    addInfinityAnimation(content);
     return;
   }
 
@@ -63,6 +96,7 @@ function showTool(tool) {
       <button onclick="dnsLookup()">LOOKUP DNS</button>
       <pre id="dnsOutput">Enter a domain name.</pre>
     `;
+    addInfinityAnimation(content);
     return;
   }
 
@@ -74,6 +108,7 @@ function showTool(tool) {
       <button onclick="securityCheck()">CHECK WEBSITE</button>
       <pre id="securityOutput">Ready.</pre>
     `;
+    addInfinityAnimation(content);
     return;
   }
 
@@ -85,6 +120,7 @@ function showTool(tool) {
       <button onclick="websiteCheck()">CHECK WEBSITE</button>
       <pre id="websiteOutput">Ready.</pre>
     `;
+    addInfinityAnimation(content);
     return;
   }
 
@@ -95,10 +131,12 @@ function showTool(tool) {
       <button onclick="networkInfo()">CHECK NETWORK</button>
       <pre id="networkOutput">Ready.</pre>
     `;
+    addInfinityAnimation(content);
     return;
   }
 
   content.innerHTML = `<h3>${escapeHTML(tool)}</h3><p>Tool not found.</p>`;
+  addInfinityAnimation(content);
 }
 
 function getWifi() {
