@@ -269,7 +269,7 @@ async function securityCheck() {
   }
 }
 
-async function websiteCheck() {
+function websiteCheck() {
   const url = getPage("websiteInput")?.value.trim();
   const output = getPage("websiteOutput");
   if (!output) return;
@@ -279,20 +279,27 @@ async function websiteCheck() {
     return;
   }
 
+  if (!url.toLowerCase().startsWith("https://")) {
+    output.textContent = "Please enter an HTTPS website URL.";
+    return;
+  }
+
+  if (!window.WebsiteCheck) {
+    output.textContent = "Website Check Bridge unavailable.";
+    return;
+  }
+
   output.textContent = "Checking authorized website...";
 
   try {
-    const response = await fetch(url, { method: "HEAD" });
-    output.textContent =
-      "URL: " + url +
-      "\nHTTP Status: " + response.status +
-      "\nReachability: Response received" +
-      "\nThis is a basic check, not a vulnerability scan.";
+    const result = window.WebsiteCheck.checkWebsite(url);
+    output.textContent = result;
 
-    saveHistory("Website Check", url);
+    if (!result.startsWith("ERROR:")) {
+      saveHistory("Website Check", url);
+    }
   } catch (error) {
-    output.textContent =
-      "Unable to read response. Browser security or CORS may block this check.";
+    output.textContent = "Website check failed: " + error.message;
   }
 }
 

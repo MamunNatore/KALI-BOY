@@ -28,6 +28,7 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
 
         webView.addJavascriptInterface(new WifiBridge(), "AndroidWifi");
+        webView.addJavascriptInterface(new WebsiteCheckBridge(), "WebsiteCheck");
         webView.setWebViewClient(new WebViewClient());
         webView.loadUrl("file:///android_asset/index.html");
 
